@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Student Details</title></head>
-<body>
-<nav><a href="/students">Students</a> | <a href="/courses">Courses</a></nav>
-<hr>
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+@extends('layouts.app')
+
+@section('title', 'Student Details')
+
+@section('content')
 <h1>Student Details</h1>
 
 <p>
@@ -36,19 +32,21 @@
 
 <p>
 <strong>Date of Birth:</strong>
-{{ $student->date_of_birth }}
+{{ $student->date_of_birth?->format('d M Y') }}
 </p>
 
-
-<a href="/students/{{ $student->id }}/edit">
+<p>
+<strong>Age:</strong>
+{{ $student->age ?? 'Not available' }}
+</p>
+<a href="{{ route('students.edit', $student->id) }}">
 Edit Student
 </a>
 
 
 <br>
 
-<a href="/students">
+<a href="{{ route('students.index') }}">
 Back to Students
 </a>
-</body>
-</html>
+@endsection

@@ -1,27 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Create Course</title></head>
-<body>
-<nav><a href="/students">Students</a> | <a href="/courses">Courses</a></nav>
-<hr>
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+@extends('layouts.app')
+
+@section('title', 'Create Course')
+
+@section('content')
 <h1>Create Course</h1>
 
-@if($errors->any())
-    <div>
-        <h3>Please fix the following errors:</h3>
+@include('partials.errors')
 
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
-
-<form action="/courses" method="POST">
+<form action="{{ route('courses.store') }}" method="POST">
     @csrf
 
     <div>
@@ -62,6 +48,5 @@
     <button type="submit">Create Course</button>
 </form>
 
-<a href="/courses">Back to Courses</a>
-</body>
-</html>
+<a href="{{ route('courses.index') }}">Back to Courses</a>
+@endsection

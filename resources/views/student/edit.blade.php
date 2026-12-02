@@ -1,28 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Edit Student</title></head>
-<body>
-<nav><a href="/students">Students</a> | <a href="/courses">Courses</a></nav>
-<hr>
-@if(session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+@extends('layouts.app')
+
+@section('title', 'Edit Student')
+
+@section('content')
 <h1>Edit Student</h1>
 
-@if($errors->any())
-    <div>
-        <h3>Please fix the following errors:</h3>
-
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+@include('partials.errors')
 
 <form
-action="/students/{{ $student->id }}"
+action="{{ route('students.update', $student->id) }}"
 method="POST"
 >
 
@@ -87,7 +73,7 @@ name="address"
 type="date"
 id="date_of_birth"
 name="date_of_birth"
-value="{{ old('date_of_birth', $student->date_of_birth) }}"
+value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}"
 >
 </div>
 
@@ -101,8 +87,7 @@ Update Student
 
 <br>
 
-<a href="/students">
+<a href="{{ route('students.index') }}">
 Back to Students
 </a>
-</body>
-</html>
+@endsection
