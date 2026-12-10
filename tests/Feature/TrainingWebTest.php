@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Student;
+use App\Models\User;
 use App\Models\Course;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,6 +14,7 @@ class TrainingWebTest extends TestCase
 
     public function test_student_crud(): void
     {
+        $this->actingAs(User::factory()->create());
         $data = ['name' => 'Test Student', 'email' => 'student@example.test', 'phone' => '9800000000', 'date_of_birth' => '2004-01-01'];
         $this->get('/students/create')->assertOk();
         $this->post('/students', $data)->assertRedirect('/students');
@@ -28,6 +30,7 @@ class TrainingWebTest extends TestCase
 
     public function test_course_crud(): void
     {
+        $this->actingAs(User::factory()->create());
         $data = ['name' => 'Web Development', 'description' => 'Intro course', 'duration' => 6, 'fee' => 1500, 'difficulty' => 'Easy', 'is_active' => 1];
         $this->get('/courses/create')->assertOk();
         $this->post('/courses', $data)->assertRedirect('/courses');
@@ -43,6 +46,7 @@ class TrainingWebTest extends TestCase
 
     public function test_invalid_forms_are_rejected(): void
     {
+        $this->actingAs(User::factory()->create());
         $this->from('/students/create')->post('/students', [])->assertSessionHasErrors(['name', 'email', 'phone']);
         $this->from('/courses/create')->post('/courses', ['name' => 'Bad course', 'duration' => 0, 'fee' => -1, 'difficulty' => 'Other'])->assertSessionHasErrors(['duration', 'fee', 'difficulty']);
         $this->assertDatabaseCount('students', 0);
