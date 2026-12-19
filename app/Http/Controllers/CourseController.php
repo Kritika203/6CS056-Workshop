@@ -14,10 +14,35 @@ class CourseController extends Controller
     {
         $user = $request->user();
         $courses = $user->role === 'admin'
-            ? Course::latest()->get()
-            : $user->courses()->latest()->get();
+            ? Course::query()
+            : $user->courses();
+
+        $courses = $courses->orderByDesc('created_at')->orderByDesc('id')->get();
 
         return view('course.list', ['courses' => $courses]);
+    }
+
+    public function search(Request $request)
+    {
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
+        $user = $request->user();
+        $courses = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+        $search = trim($validated['search'] ?? '');
+
+        if ($search !== '') {
+            $courses->where('name', 'like', "%{$search}%");
+        }
+
+        return response()->json([
+            'courses' => $courses
+                ->orderByDesc('created_at')
+                ->orderByDesc('id')
+                ->get(['id', 'name', 'duration', 'fee', 'difficulty', 'is_active']),
+        ]);
     }
 
     public function create()

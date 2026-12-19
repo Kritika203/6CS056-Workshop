@@ -19,7 +19,8 @@ class TrainingWebTest extends TestCase
         $this->get('/students/create')->assertOk();
         $this->post('/students', $data)->assertRedirect('/students');
         $student = Student::firstOrFail();
-        $this->get('/students')->assertOk()->assertSee('Test Student');
+        $this->get('/students')->assertOk()->assertDontSee('<td>Test Student</td>', false);
+        $this->getJson('/students/data')->assertOk()->assertJsonFragment(['name' => 'Test Student']);
         $this->get('/students/'.$student->id)->assertOk()->assertSee('Test Student');
         $this->get('/students/'.$student->id.'/edit')->assertOk();
         $this->put('/students/'.$student->id, array_replace($data, ['name' => 'Edited Student']))->assertRedirect('/students/'.$student->id);

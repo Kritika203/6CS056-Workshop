@@ -149,6 +149,7 @@ class Workshop4Test extends TestCase
         $two = User::factory()->create();
         $this->actingAs($one)->post('/students', ['name' => 'Shared Student', 'email' => 'shared@example.test', 'phone' => '9800000000'])
             ->assertRedirect('/students');
-        $this->actingAs($two)->get('/students')->assertOk()->assertSee('Shared Student');
+        $this->actingAs($two)->get('/students')->assertOk()->assertDontSee('<td>Shared Student</td>', false);
+        $this->getJson('/students/data')->assertOk()->assertJsonFragment(['name' => 'Shared Student']);
     }
 }
