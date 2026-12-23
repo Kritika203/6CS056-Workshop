@@ -3,51 +3,51 @@
 @section('title', 'Edit Course')
 
 @section('content')
-<h1>Edit Course</h1>
+<div class="mb-6">
+    <p class="text-sm font-semibold uppercase tracking-wide text-blue-700">Academic management</p>
+    <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Edit Course</h1>
+    <p class="mt-2 text-sm text-slate-600">Update the details for {{ $course->name }}.</p>
+</div>
 
-@include('partials.errors')
+<section class="max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    @include('partials.errors')
 
-<form action="{{ route('courses.update', $course) }}" method="POST">
-    @csrf
-    @method('PUT')
+    <form action="{{ route('courses.update', $course) }}" method="POST" class="space-y-6">
+        @csrf
+        @method('PUT')
 
-    <div>
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="{{ old('name', $course->name) }}" required>
-    </div>
+        <x-form-input name="name" label="Name" :value="$course->name" required />
+        <x-form-textarea name="description" label="Description" :value="$course->description" rows="4" />
 
-    <div>
-        <label for="description">Description</label>
-        <textarea id="description" name="description">{{ old('description', $course->description) }}</textarea>
-    </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+            <x-form-input name="duration" label="Duration (weeks)" type="number" min="1" :value="$course->duration" required />
+            <x-form-input name="fee" label="Fee" type="number" min="0" step="0.01" :value="$course->fee" required />
+        </div>
 
-    <div>
-        <label for="duration">Duration (weeks)</label>
-        <input type="number" id="duration" name="duration" min="1" value="{{ old('duration', $course->duration) }}" required>
-    </div>
+        <x-form-select
+            name="difficulty"
+            label="Difficulty"
+            :options="['Easy' => 'Easy', 'Medium' => 'Medium', 'Hard' => 'Hard']"
+            :value="$course->difficulty"
+            required
+        />
 
-    <div>
-        <label for="fee">Fee</label>
-        <input type="number" id="fee" name="fee" min="0" step="0.01" value="{{ old('fee', $course->fee) }}" required>
-    </div>
+        <div class="space-y-1.5">
+            <span class="block text-sm font-medium text-slate-700">Course status</span>
+            <label for="is_active" class="inline-flex items-center gap-2 text-sm text-slate-700">
+                <input type="hidden" name="is_active" value="0">
+                <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', $course->is_active))
+                       class="size-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500">
+                Active
+            </label>
+        </div>
 
-    <div>
-        <label for="difficulty">Difficulty</label>
-        <select id="difficulty" name="difficulty" required>
-            @foreach(['Easy', 'Medium', 'Hard'] as $difficulty)
-                <option value="{{ $difficulty }}" @selected(old('difficulty', $course->difficulty) === $difficulty)>{{ $difficulty }}</option>
-            @endforeach
-        </select>
-    </div>
-
-    <div>
-        <label for="is_active">Active</label>
-        <input type="hidden" name="is_active" value="0">
-        <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', $course->is_active))>
-    </div>
-
-    <button type="submit">Update Course</button>
-</form>
-
-<a href="{{ route('courses.index') }}">Back to Courses</a>
+        <div class="flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+            <x-button type="submit">Update Course</x-button>
+            <a href="{{ route('courses.index') }}" class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50">
+                Back to Courses
+            </a>
+        </div>
+    </form>
+</section>
 @endsection

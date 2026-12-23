@@ -1,25 +1,31 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>@yield('title', 'Training Institute')</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <style>
-        .search-controls, .pagination-controls { display: flex; align-items: center; gap: .5rem; margin: 1rem 0; }
-        .search-controls input { min-width: 16rem; padding: .4rem; }
-        .pagination-controls button { padding: .35rem .7rem; }
-        .pagination-controls button:disabled { opacity: .55; }
-        [role="status"], [role="alert"] { margin: .75rem 0; }
-    </style>
+    <title>@yield('title', 'Training Institute') | Training Institute</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
+<div class="flex min-h-screen flex-col">
     <x-navbar />
 
-    <hr>
+    <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        @if(session('success'))
+            <div role="status" class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 shadow-sm">
+                {{ session('success') }}
+            </div>
+        @endif
 
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+        @yield('content')
+    </main>
 
-    @yield('content')
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-5 text-center text-sm text-slate-500 sm:px-6 lg:px-8">
+            Training Institute <span aria-hidden="true">&middot;</span> Course and student management
+        </div>
+    </footer>
+</div>
 </body>
 </html>

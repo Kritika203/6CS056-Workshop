@@ -3,50 +3,50 @@
 @section('title', 'Create Course')
 
 @section('content')
-<h1>Create Course</h1>
+<div class="mb-6">
+    <p class="text-sm font-semibold uppercase tracking-wide text-blue-700">Academic management</p>
+    <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Create Course</h1>
+    <p class="mt-2 text-sm text-slate-600">Add a course to your institute catalogue.</p>
+</div>
 
-@include('partials.errors')
+<section class="max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    @include('partials.errors')
 
-<form action="{{ route('courses.store') }}" method="POST">
-    @csrf
+    <form action="{{ route('courses.store') }}" method="POST" class="space-y-6">
+        @csrf
 
-    <div>
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" value="{{ old('name') }}" required>
-    </div>
+        <x-form-input name="name" label="Name" :value="old('name')" required />
+        <x-form-textarea name="description" label="Description" :value="old('description')" rows="4" />
 
-    <div>
-        <label for="description">Description</label>
-        <textarea id="description" name="description">{{ old('description') }}</textarea>
-    </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+            <x-form-input name="duration" label="Duration (weeks)" type="number" min="1" :value="old('duration')" required />
+            <x-form-input name="fee" label="Fee" type="number" min="0" step="0.01" :value="old('fee')" required />
+        </div>
 
-    <div>
-        <label for="duration">Duration (weeks)</label>
-        <input type="number" id="duration" name="duration" min="1" value="{{ old('duration') }}" required>
-    </div>
+        <x-form-select
+            name="difficulty"
+            label="Difficulty"
+            :options="['Easy' => 'Easy', 'Medium' => 'Medium', 'Hard' => 'Hard']"
+            :value="old('difficulty')"
+            required
+        />
 
-    <div>
-        <label for="fee">Fee</label>
-        <input type="number" id="fee" name="fee" min="0" step="0.01" value="{{ old('fee') }}" required>
-    </div>
+        <div class="space-y-1.5">
+            <span class="block text-sm font-medium text-slate-700">Course status</span>
+            <label for="is_active" class="inline-flex items-center gap-2 text-sm text-slate-700">
+                <input type="hidden" name="is_active" value="0">
+                <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', true))
+                       class="size-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-500">
+                Active
+            </label>
+        </div>
 
-    <div>
-        <label for="difficulty">Difficulty</label>
-        <select id="difficulty" name="difficulty" required>
-            @foreach(['Easy', 'Medium', 'Hard'] as $difficulty)
-                <option value="{{ $difficulty }}" @selected(old('difficulty') === $difficulty)>{{ $difficulty }}</option>
-            @endforeach
-        </select>
-    </div>
-
-    <div>
-        <label for="is_active">Active</label>
-        <input type="hidden" name="is_active" value="0">
-        <input type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', true))>
-    </div>
-
-    <button type="submit">Create Course</button>
-</form>
-
-<a href="{{ route('courses.index') }}">Back to Courses</a>
+        <div class="flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+            <x-button type="submit">Create Course</x-button>
+            <a href="{{ route('courses.index') }}" class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50">
+                Back to Courses
+            </a>
+        </div>
+    </form>
+</section>
 @endsection
